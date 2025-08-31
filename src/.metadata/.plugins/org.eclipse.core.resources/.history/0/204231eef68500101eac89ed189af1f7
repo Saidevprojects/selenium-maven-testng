@@ -1,0 +1,21 @@
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class BrowserLaunch {
+    public static void main(String[] args) {
+        // Using WebDriverManager to manage EdgeDriver
+        WebDriverManager.edgedriver().setup();
+
+        // Or, if you want to specify manual path to msedgedriver.exe, comment the above and uncomment below:
+        // System.setProperty("webdriver.edge.driver", "C:\\path\\to\\msedgedriver.exe");
+
+        WebDriver driver = new EdgeDriver();
+
+        driver.get("https://www.google.com");
+
+        System.out.println("Page title is: " + driver.getTitle());
+
+        driver.quit();
+    }
+}
